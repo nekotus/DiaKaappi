@@ -1,1 +1,135 @@
-/* Add your styles here */
+/* DiaKaapin tyylit */
+
+html {
+
+    /* väripaletti */
+    --dia-pink: #F4B8CB;
+    --dia-dark-pink: #A64D79;
+    --dia-light-pink: #FCE4EC;
+    --dia-background: #FFF5F8;
+    --dia-white: #FFFFFF;
+    --dia-text: #593747;
+
+    /* fontti */
+    --lumo-font-family: "Segoe UI", Arial, sans-serif;
+    --lumo-font-size-m: 16px;
+
+    /* teeman värit */
+    --lumo-primary-color: var(--dia-dark-pink);
+    --lumo-primary-text-color: var(--dia-dark-pink);
+    --lumo-primary-contrast-color: var(--dia-white);
+
+    --lumo-primary-color-10pct: rgba(166, 77, 121, 0.1);
+    --lumo-primary-color-50pct: rgba(166, 77, 121, 0.5);
+
+    /* tausta ja tekstit */
+    --lumo-base-color: var(--dia-background);
+    --lumo-body-text-color: var(--dia-text);
+    --lumo-header-text-color: var(--dia-text);
+
+    /* Komponenttien kulmien pyöristäminen */
+    --lumo-border-radius-s: 6px;
+    --lumo-border-radius-m: 10px;
+    --lumo-border-radius-l: 16px;
+}
+
+/* yläpalkki */
+vaadin-app-layout::part(navbar) {
+    background-color: var(--dia-pink);
+}
+
+/* navigointi */
+vaadin-app-layout::part(drawer) {
+    background-color: var(--dia-white);
+}
+
+/* painikkeet */
+vaadin-button {
+    border-radius: var(--lumo-border-radius-m);
+}
+
+/* etusivun kortit */
+.dia-card {
+    background-color: var(--dia-white);
+    border: 1px solid var(--dia-pink);
+    border-radius: 16px;
+    box-shadow: 0 3px 8px rgba(89, 55, 71, 0.1);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+
+    /* Kortin animaatio */
+    transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/*Etusivun näkymä*/
+
+/*otsikko*/
+.home-view h1 {
+    color: var(--dia-dark-pink);
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+
+/*esittely*/
+.home-view > p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/*asettelu*/
+.home-view .home-cards {
+    --vaadin-form-layout-column-spacing: 20px;
+    --vaadin-form-layout-row-spacing: 20px;
+    max-width: 1000px;
+}
+
+
+/*otsikot*/
+.home-view .dia-card h2 {
+    color: var(--dia-dark-pink);
+    font-size: 22px;
+    margin: 0;
+}
+
+/*kuvaus*/
+.home-view .dia-card p {
+    font-size: 15px;
+    margin: 0;
+}
+
+/*linkit*/
+.home-view .dia-card a {
+    background-color: var(--dia-light-pink);
+    color: var(--dia-dark-pink);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+
+    /* Linkin animaatio */
+    transition: background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Kortin korostus */
+.home-view .dia-card:hover {
+transform: scale(1.02);
+box-shadow: 0 6px 16px rgba(89, 55, 71, 0.2);
+}
+
+/* Hiiren ollessa päällä */
+.home-view .dia-card a:hover {
+background-color: var(--dia-dark-pink);
+color: var(--dia-white);
+}
+
+/* Linkin korostaminen näppäimillä*/
+-home-view .dia-card a:focus-visible {
+background-color: var(--dia-dark-pink);
+color: var(--dia-white);
+outline: 3px solid var(--dia-dark-pink);
+outline-offset: 3px;
+}
